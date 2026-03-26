@@ -1,0 +1,36 @@
+# service name
+spring:
+  application:
+      name: gateway-service
+
+# discovery config
+  cloud:
+#    discovery:
+#      enabled: false
+    #par default c'est true parce que on a créé discovery
+#configuration statique du system de routage
+
+    gateway:
+      server:
+        webflux:
+          routes:
+            - id : r1
+              uri: lb://CUSTOMER-SERVICE
+#              uri: http://localhost:8081
+              predicates:
+                - Path= /customers/**
+            - id : r2
+#              uri: http://localhost:8082
+              uri: lb://INVENTORY-SERVICE
+              predicates:
+                - Path= /products/**
+#server gateway
+server:
+  port: 8888
+
+
+#tant que on a changer l'adress du discovery service alors on doit explictement declarer lurl
+eureka:
+  client:
+    service-url:
+      defaultZone: http://localhost:8899/eureka/
